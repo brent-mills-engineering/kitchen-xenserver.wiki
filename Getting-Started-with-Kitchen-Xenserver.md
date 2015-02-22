@@ -1,4 +1,4 @@
-1. Compile and install the kitchen-xenserver gem.
+1. [Compile and install the kitchen-xenserver gem.](https://github.com/kaizoku0506/kitchen-xenserver/wiki/Compile-and-install)
 2. Modify your cookbook's Gemfile.
 3. Modify your cookbook's chef.json file.
 4. Modify your cookbook's .kitchen.yml file.
