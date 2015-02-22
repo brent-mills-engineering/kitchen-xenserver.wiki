@@ -1,6 +1,6 @@
-## 1. Modify the kitchen-xenserver/lib/kitchen/driver/xenserver.rb file to match your environment.
+## 1. Modify the xenserver.rb file to match your environment.
 
-The following configs will need to be set before compiling the gem.
+The following configs will need to be set in the kitchen-xenserver/lib/kitchen/driver/xenserver.rb file before compiling the gem.
 
 VM CONFIGS
 
