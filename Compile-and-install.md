@@ -1,16 +1,14 @@
-1. Modify the kitchen-xenserver/lib/kitchen/driver/xenserver.rb file to match your environment.
+## 1. Modify the kitchen-xenserver/lib/kitchen/driver/xenserver.rb file to match your environment.
 
 The following configs will need to be set before compiling the gem.
 
-**VM CONFIGS**
-
+VM CONFIGS
 | VARIABLE            | DESCRIPTION                                       |
 | ------------------- | ------------------------------------------------- |
 | :server_name        | Desired VM name for VMs created by Test Kitchen.  |
 | :server_template    | Template from which VMs will be cloned.           |
 
-**VM SSH CONFIGS**
-
+VM SSH CONFIGS
 | VARIABLE            | DESCRIPTION                                       |
 | ------------------- | ------------------------------------------------- |
 | :username           | SSH username for created VMs.                     |
@@ -20,17 +18,25 @@ The following configs will need to be set before compiling the gem.
 | :ssh_timeout        | SSH timeout for created VMs.                      |
 | :ssh_retries        | SSH retries for created VMs.                      |
 
-**XENSERVER CONFIGS**
-
+XENSERVER CONFIGS
 | VARIABLE            | DESCRIPTION                                       |
 | ------------------- | ------------------------------------------------- |
 | :storage_repo       | Desired storage repo to be used for created VMs.  |
 
-**CONNECTION CONFIGS** (Set inside the self.connection method.)
-
+CONNECTION CONFIGS (Set inside the self.connection method.)
 | VARIABLE            | DESCRIPTION                                       |
 | ------------------- | ------------------------------------------------- |
 | :provider           | Xenserver.                                        |
 | :xenserver_url      | Xenserver IP Address.                             |
 | :xenserver_username | Xenserver Username.                               |
 | :xenserver_password | Xenserver Password.                               |
+
+## 2. Compile the gem.
+```bash
+gem build ./kitchen-xenserver.gemspec
+```
+
+## 3. Install the gem.
+```bash
+sudo chef gem install --local ./kitchen-xenserver-1.0.1.gem
+```
