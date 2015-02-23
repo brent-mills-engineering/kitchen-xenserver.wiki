@@ -1,4 +1,13 @@
-## 1. Modify the xenserver.rb file to match your environment.
+## 1. Clone the kitchen-xenserver repo to your system.
+
+For the purposes of this example, I am using a repositories directory (called ~/repos/ ) in my home directory.
+```bash
+cd ~/repos
+git clone https://github.com/kaizoku0506/kitchen-xenserver.git
+cd kitchen-xenserver
+```
+
+## 2. Modify the xenserver.rb file to match your environment.
 
 The following configs will need to be set in the kitchen-xenserver/lib/kitchen/driver/xenserver.rb file before compiling the gem.
 
@@ -35,12 +44,12 @@ CONNECTION CONFIGS (Set inside the self.connection method.)
 | :xenserver_username | Xenserver Username.                               |
 | :xenserver_password | Xenserver Password.                               |
 
-## 2. Compile the gem.
+## 3. Compile the gem.
 ```bash
 gem build ./kitchen-xenserver.gemspec
 ```
 
-## 3. Install the gem.
+## 4. Install the gem.
 ```bash
 sudo chef gem install --local ./kitchen-xenserver-1.0.1.gem
 ```
