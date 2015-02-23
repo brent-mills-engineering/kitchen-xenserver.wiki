@@ -2,11 +2,15 @@ Your cookbook's .kitchen.yml file passes configuration / test information to Kit
 
 Modify your "driver" and "platforms" sections to match:
 
+***
+
 **DRIVER**
 ```ruby
 driver:
   name: xenserver
 ```
+
+***
 
 **PLATFORMS** (substitute your own platform name.  This example was done using CentOS 6.6.)
 ```ruby
@@ -15,6 +19,8 @@ platforms:
     driver:
       provider: Xenserver
 ```
+
+***
 
 A "driver_config" section will soon be added, making the full configuration look like:
 
