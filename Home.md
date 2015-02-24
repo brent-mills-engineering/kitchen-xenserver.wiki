@@ -1,5 +1,19 @@
-## Welcome to the kitchen-xenserver wiki!
+## Welcome to the kitchen-xenserver wiki! ##
 
-To get started with kitchen-xenserver, please review the [Getting Started with Kitchen-Xenserver](https://github.com/kaizoku0506/kitchen-xenserver/wiki/Getting-Started-with-Kitchen-Xenserver) page.
+### GETTING STARTED ###
 
-Otherwise, you can use the links to the right to navigate the wiki.
+1. [Compile and install the kitchen-xenserver gem.](https://github.com/kaizoku0506/kitchen-xenserver/wiki/Compile-and-install)
+2. [Modify your cookbook's Gemfile.](https://github.com/kaizoku0506/kitchen-xenserver/wiki/Modify-your-cookbook's-Gemfile)
+3. [Modify your cookbook's chef.json file.](https://github.com/kaizoku0506/kitchen-xenserver/wiki/Modify-your-cookbook's-chef.json-file)
+4. [Modify your cookbook's .kitchen.yml file.](https://github.com/kaizoku0506/kitchen-xenserver/wiki/Modify-your-cookbook's-.kitchen.yml-file)
+5. [Use kitchen to create test VM on Xenserver](https://github.com/kaizoku0506/kitchen-xenserver/wiki/Use-kitchen-to-create-test-VM-on-Xenserver)
+
+***
+
+### TROUBLESHOOTING ###
+
+1. [Retain SSH access after initial Chef run.](https://github.com/kaizoku0506/kitchen-xenserver/wiki/Retain-SSH-Access-After-Initial-Chef-Run)
+
+### CONTINUOUS INTEGRATION ###
+
+1. [Continuous Integration with Chef, Test Kitchen, and Jenkins.](https://github.com/kaizoku0506/kitchen-xenserver/wiki/Use-kitchen-xenserver-for-CI-with-Jenkins)
