@@ -14,6 +14,8 @@
 
 1. [Retain SSH access after initial Chef run.](https://github.com/kaizoku0506/kitchen-xenserver/wiki/Retain-SSH-Access-After-Initial-Chef-Run)
 
+***
+
 ### CONTINUOUS INTEGRATION ###
 
 1. [Continuous Integration with Chef, Test Kitchen, and Jenkins.](https://github.com/kaizoku0506/kitchen-xenserver/wiki/Use-kitchen-xenserver-for-CI-with-Jenkins)
