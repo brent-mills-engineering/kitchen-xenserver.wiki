@@ -25,6 +25,7 @@ VM SSH CONFIGS
 | :username           | SSH username for created VMs.                     |
 | :password           | SSH password for created VMs.                     |
 | :ip_address         | Static IP address for created VMs.                |
+| :hostname           | DNS resolvable hostname (or IP address) for created VMs. |
 | :port               | SSH port for created VMs.                         |
 | :ssh_timeout        | SSH timeout for created VMs.                      |
 | :ssh_retries        | SSH retries for created VMs.                      |
