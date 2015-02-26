@@ -35,12 +35,6 @@ XENSERVER CONFIGS
 | VARIABLE            | DESCRIPTION                                       |
 | ------------------- | ------------------------------------------------- |
 | :storage_repo       | Desired storage repo to be used for created VMs.  |
-
-CONNECTION CONFIGS (Set inside the self.connection method.)
-
-| VARIABLE            | DESCRIPTION                                       |
-| ------------------- | ------------------------------------------------- |
-| :provider           | Xenserver.                                        |
 | :xenserver_url      | Xenserver IP Address.                             |
 | :xenserver_username | Xenserver Username.                               |
 | :xenserver_password | Xenserver Password.                               |
