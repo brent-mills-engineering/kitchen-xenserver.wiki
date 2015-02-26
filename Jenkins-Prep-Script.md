@@ -77,7 +77,7 @@ END_OF_MESSAGE
 	cat ${jenkins_workspace}/.kitchen.suites.yml >> ${jenkins_workspace}/.kitchen.yml
 	rm ${jenkins_workspace}/.kitchen.suites.yml
 
-	if [ $(grep -c "xenserver" ${jenkins_workspace}/.kitchen.yml) = 2 ]; then
+	if [ $(head -11 ${jenkins_workspace}/.kitchen.yml | grep -c "xenserver") = 2 ]; then
 		echo ".kitchen.yml modified successfully.";
 	else
 		echo "Failed to modify .kitchen.yml.";
@@ -145,7 +145,7 @@ elif [ $2 ]; then
 		exit 1;
 	fi
 else
-	continue;
+	echo "finished reading input.";
 fi
 
 #################################
