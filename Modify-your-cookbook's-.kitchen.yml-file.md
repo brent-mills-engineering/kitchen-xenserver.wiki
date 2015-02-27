@@ -60,9 +60,9 @@ The driver_configs shown above must be set in order for the kitchen-xenserver dr
 
 ***VM SSH CONFIGS***
 
-| VARIABLE           | DESCRIPTION                                              |: REQUIRED?    :|
+| VARIABLE           | DESCRIPTION                                              | REQUIRED?      |
 | ------------------ | -------------------------------------------------------- | -------------- |
-| username           | SSH username for created VMs.                            |  REQUIRED      |
+| username           | SSH username for created VMs.                            | REQUIRED       |
 | password           | SSH password for created VMs.                            | REQUIRED       |
 | ip_address         | Static IP address for created VMs.                       | REQUIRED       |
 | hostname           | DNS resolvable hostname (or IP address) for created VMs. | REQUIRED       |
