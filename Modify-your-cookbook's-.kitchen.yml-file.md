@@ -53,10 +53,10 @@ The driver_configs shown above must be set in order for the kitchen-xenserver dr
 
 ***VM CONFIGS***
 
-| VARIABLE           | DESCRIPTION                                       |
-| ------------------ | ------------------------------------------------- |
-| server_name        | Desired VM name for VMs created by Test Kitchen.  |
-| server_template    | Template from which VMs will be cloned.           |
+| VARIABLE           | DESCRIPTION                                       | REQUIRED?      |
+| ------------------ | ------------------------------------------------- | -------------- |
+| server_name        | Desired VM name for VMs created by Test Kitchen.  | REQUIRED       |
+| server_template    | Template from which VMs will be cloned.           | REQUIRED       |
 
 ***VM SSH CONFIGS***
 
