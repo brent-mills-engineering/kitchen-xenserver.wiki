@@ -1,75 +1,167 @@
-### 1: Configure Jenkins to switch Vagrant for Xenserver in .kitchen.yml."
+### 1: Modify your Gemfile:
 
-Users want to be able to run test kitchen direct on their development machines using Vagrant.  However, I need to run it on Xenserver via Jenkins.  I can't check in a modified .kitchen.yml as that would cause unnecessary work for my developers.  Instead, I used wrote a script that lives on the Jenkins server and alters the .kitchen.yml, Gemfile, and chef.json files before running Test Kitchen, then reverts the changes immediately afterward.
-
-I haven't placed this script in a repo of its own at this point.  [For now, you can find it here](https://github.com/kaizoku0506/kitchen-xenserver/wiki/Jenkins-Prep-Script).  This script accepts 2 arguments.  The first (mandatory) is the Jenkins job name (this is used to identify the workspace directory, so it must match the name structure for the workspace directory).  The second (optional) is "revert".  This command reverts all files to their original state.
-
-### 2: Configure Jenkins to run the kitchen_prep.sh script (from step 1).
-
-To do this, go to your Jenkins job, click on "Configuration", scroll down to the "Build" section, and enter the following into the "Execute Shell" section:  `${PATH_TO}/kitchen_prep.sh ${JENKINS_JOB_NAME}`.
-
-### 3: Configure .kitchen.yml to include a "xenserver" suite.
-
-This should be a clone of your existing suite (default, server, etc.).  The primary differences will be the name, recipe, and sudo sections.
-
-**Name section**  Spaces are critical here.  If you accidentally have 1 space too many or too few, this file will not be recognized as a yaml.
-```yml
-  - name: xenserver
-```
-
-**Recipe section**
-```yml
-    run_list:
-    - recipe[my-cookbook::xenserver]
-```
-
-**Sudo section**
-```yml
-      authorization:
-        sudo:
-          groups:
-            - "my_admins"
-            - "my_users"
-          users: 
-            - "kitchenci"
-          passwordless: true
-```
-
-### 4: Create a new recipe in your "recipes" directory for xenserver.
-
-Your xenserver suite will need a related recipe.  Assuming you want it to be the same as your default / vagrant cookbook, you can simply clone that recipe.
-
-```bash
-cp ./recipes/default.rb ./recipes/xenserver.rb
-```
-
-Then modify your new recipe's name to reflect this change.
+In your cookbook, modify your Gemfile to contain both `kitchen-vagrant` and `kitchen-xenserver`.
 
 ```ruby
-#
-# Cookbook Name:: my-cookbook
-# Recipe:: xenserver
+source 'https://rubygems.org'
+
+#gem 'berkshelf'
+gem 'rake', '~> 10.1'
+gem 'net-ssh', '>=2.6.5'
+
+group :development do
+  gem 'berkshelf', :git => "https://github.com/berkshelf/berkshelf.git"
+  gem 'vagrant', :git => "https://github.com/mitchellh/vagrant.git", tag: "v1.5.2"
+  gem 'test-kitchen'
+  gem 'kitchen-vagrant'
+  gem 'kitchen-xenserver'
+  gem 'guard'
+  gem 'guard-kitchen'
+  gem 'foodcritic'
+end
+
+ group :plugins do
+   gem 'vagrant-berkshelf', :git => "https://github.com/berkshelf/vagrant-berkshelf.git"
+   gem 'vagrant-omnibus', :git => "https://github.com/schisamo/vagrant-omnibus.git"
+ end
 ```
 
-### 5: Create a test directory for xenserver.
+### 2: Replicate Your .kitchen.yml File:
 
-Now, you will also need to create a test directory for your xenserver suite.  Assuming you want the same tests that would run in default (or server, vagrant, or any other suite), you can simply run:
+I went through a few iterations before arriving at this approach.  This allows users to run tests using Vagrant, but allows you to easily and reliably switch everything for Xenserver once checked into Git and handed to Jenkins.
+
+Create a .kitchen.yml file that is configured for Vagrant.  Duplicate this file and name it .kitchen.vagrant.yml.  Then, create another copy, but customize it for Xenserver.  Name this copy .kitchen.xenserver.xml.
+
+**.kitchen.yml**
+```yaml
+driver:
+  name: vagrant
+
+provisioner:
+  name: chef_solo
+
+platforms:
+  - name: centos-6.6
+    driver:
+      provider: virtualbox
+
+suites:
+  - name: default
+    run_list:
+      - recipe[cookbook_name::recipe_name]
+    attributes: { foo: "bar" }
+    authorization:
+      sudo:
+        groups:
+          - "ops_admins"
+          - "eng_users"
+          - "qa_users"
+          - "eng_users"
+          - "ops_users"
+        users:
+          - "vagrant"
+        passwordless: true
+    busser:
+      sudo: true
+```
+
+**.kitchen.vagrant.yml**
+```yaml
+driver:
+  name: vagrant
+
+provisioner:
+  name: chef_solo
+
+platforms:
+  - name: centos-6.6
+    driver:
+      provider: virtualbox
+
+suites:
+  - name: default
+    run_list:
+      - recipe[cookbook_name::recipe_name]
+    attributes: { foo: "bar" }
+    authorization:
+      sudo:
+        groups:
+          - "ops_admins"
+          - "eng_users"
+          - "qa_users"
+          - "eng_users"
+          - "ops_users"
+        users:
+          - "vagrant"
+        passwordless: true
+    busser:
+      sudo: true
+```
+
+**.kitchen.xenserver.yml**
+```yaml
+driver:
+  name: xenserver
+
+provisioner:
+  name: chef_solo
+
+platforms:
+  - name: centos-6.6
+
+suites:
+  - name: default
+    run_list:
+      - recipe[cookbook_name::recipe_name]
+    attributes: { foo: "bar" }
+    authorization:
+      sudo:
+        groups:
+          - "ops_admins"
+          - "eng_users"
+          - "qa_users"
+          - "eng_users"
+          - "ops_users"
+        users:
+          - "kitchenci"
+        passwordless: true
+    busser:
+      sudo: true
+```
+
+This gives you the ability to quickly dump either the .kitchen.xenserver.yml or .kitchen.vagrant.yml into the .kitchen.yml depending upon your needs.
+
+### 3: Replicate Your chef.json Files:
+
+Your chef.json file should likely be replicated if it will differ in any way.  Look for usernames, hostnames, and repositories.  If these are all the same between Vagrant and Xenserver in your environment, you can skip this step.
+
+### 4: Install kitchen-xenserver on your Jenkins server.
 
 ```bash
-cp -R ./test/integration/default ./test/integration/xenserver
+sudo chef gem install --local ./kitchen-xenserver-0.1.2.gem
 ```
 
-This will clone the tests from your default suite over to the new xenserver suite.  If you have renamed your default suite, change the command above to reflect this change.
+You will first need to install the uuidtools, fog, and fog-xenserver gems if you have not already done so.
 
-### 6: Configure Jenkins to run Test Kitchen.  
+### 5: Install the jenkins_prep.sh script on your Jenkins server.
 
-To do this, go to your Jenkins job, click on "Configuration", scroll down to the "Build" section, and enter the following into the "Execute Shell" section under your command from Step 2:
+I haven't checked this script into source control yet as I haven't decided where it should live.  
+
+This script accepts a Jenkins Job name and either "vagrant" or "xenserver".  Using the files we prepped earlier, it switches your cookbook to work with either xenserver or vagrant on command.
+
+[You can find a copy here.](https://github.com/kaizoku0506/kitchen-xenserver/wiki/Jenkins-Prep-Script)
+
+Install this script somewhere accessible to Jenkins and make chown it for the Jenkins user.
+
+### 6: Configure your Jenkins Job.
+
+In your Jenkins job, go to "configure" >> Build >> Execute Shell.  Enter the following:
 
 ```bash
-kitchen verify xenserver
-kitchen destroy xenserver
+/var/lib/jenkins/kitchen_prep.sh my-cookbook xenserver
+kitchen verify
+kitchen destroy
+/var/lib/jenkins/kitchen_prep.sh my-cookbook vagrant
 ```
 
-### 7: Configure Jenkins to clean up your Git repo.  
-
-To do this, go to your Jenkins job, click on "Configuration", scroll down to the "Build" section, and enter the following into the "Execute Shell" section under your command from Step 3:  `${PATH_TO}/kitchen_prep.sh ${JENKINS_JOB_NAME} revert`
+When Jenkins runs, it will adjust the workspace so that Test Kitchen will use Xenserver.  It will then run `kitchen verify` and `kitchen destroy`.  Finally, it will revert the workspace to Vagrant.
