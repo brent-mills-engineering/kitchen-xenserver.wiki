@@ -1,10 +1,11 @@
-Your cookbook's .kitchen.yml file passes configuration / test information to Kitchen Ci.
-
-Modify your "driver" and "platforms" sections to match:
+Your cookbook's .kitchen.yml file passes configuration / test information to Kitchen Ci.  For this article, I will focus only on the "driver", "driver_config", and "platforms" sections.
 
 ***
 
-**DRIVER**
+### DRIVER
+
+The "driver" section tells Test Kitchen which driver to use when deploying VMs.  The default driver is Vagrant.  For our purposes, we will be using xenserver instead.
+
 ```ruby
 driver:
   name: xenserver
@@ -12,23 +13,11 @@ driver:
 
 ***
 
-**PLATFORMS** (substitute your own platform name.  This example was done using CentOS 6.6.)
-```ruby
-platforms:
-  - name: centos-6.6
-    driver:
-      provider: Xenserver
-```
-
-***
+### DRIVER_CONFIG
 
 The "driver_config" section is used to input environmental data used by the driver to create / manipulate VMs on your Xenserver instance:
 
 ```ruby
----
-driver:
-  name: xenserver
-
 driver_config:
   xenserver_url: 'my_xenserver.my_company.internal'
   xenserver_username: 'my_xenserver.username'
@@ -40,13 +29,6 @@ driver_config:
   username: 'my_test_kitchen_vm.username'
   password: 'my_test_kitchen_vm.password'
 
-provisioner:
-  name: chef_solo
-
-platforms:
-  - name: centos-6.6
-    driver:
-      provider: Xenserver
 ```
 
 The driver_configs shown above must be set in order for the kitchen-xenserver driver to function successfully.  A breakdown of all required and optional configs is:
@@ -78,6 +60,21 @@ The driver_configs shown above must be set in order for the kitchen-xenserver dr
 | xenserver_url      | Xenserver IP Address.                             | REQUIRED       |
 | xenserver_username | Xenserver Username.                               | REQUIRED       |
 | xenserver_password | Xenserver Password.                               | REQUIRED       |
+
+***
+
+### PLATFORMS
+
+Test Kitchen has the ability to run against multiple platforms (CentOS, Ubuntu, etc.) from a single .kitchen.yml file.  For the purposes of this article, I am using "centos-6.6" as my platform.
+
+```ruby
+platforms:
+  - name: centos-6.6
+    driver:
+      provider: Xenserver
+```
+
+***
 
 
 Your "suites" section  of your .kitchen.yml file should be built the same as it would be for any other driver.
