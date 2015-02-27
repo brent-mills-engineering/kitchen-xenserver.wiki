@@ -22,6 +22,7 @@ driver_config:
   xenserver_url: 'my_xenserver.my_company.internal'
   xenserver_username: 'my_xenserver.username'
   xenserver_password: 'my_xenserver.password'
+  storage_repo: 'my_xenserver_storage_repo'
   server_template: 'my_vm.template'
   server_name: 'my_test_kitchen_vm.name'
   ip_address: 'my_test_kitchen_vm.ip_address'
