@@ -60,9 +60,9 @@ The driver_configs shown above must be set in order for the kitchen-xenserver dr
 
 ***VM SSH CONFIGS***
 
-| VARIABLE           | DESCRIPTION                                              | REQUIRED?      |
+| VARIABLE           | DESCRIPTION                                              |: REQUIRED?    :|
 | ------------------ | -------------------------------------------------------- | -------------- |
-| username           | SSH username for created VMs.                            | REQUIRED       |
+| username           | SSH username for created VMs.                            |  REQUIRED      |
 | password           | SSH password for created VMs.                            | REQUIRED       |
 | ip_address         | Static IP address for created VMs.                       | REQUIRED       |
 | hostname           | DNS resolvable hostname (or IP address) for created VMs. | REQUIRED       |
@@ -74,10 +74,10 @@ The driver_configs shown above must be set in order for the kitchen-xenserver dr
 
 | VARIABLE           | DESCRIPTION                                       | REQUIRED?      |
 | ------------------ | ------------------------------------------------- | -------------- |
-| storage_repo       | Desired storage repo to be used for created VMs.  | REQUIRED?      |
-| xenserver_url      | Xenserver IP Address.                             | REQUIRED?      |
-| xenserver_username | Xenserver Username.                               | REQUIRED?      |
-| xenserver_password | Xenserver Password.                               | REQUIRED?      |
+| storage_repo       | Desired storage repo to be used for created VMs.  | REQUIRED       |
+| xenserver_url      | Xenserver IP Address.                             | REQUIRED       |
+| xenserver_username | Xenserver Username.                               | REQUIRED       |
+| xenserver_password | Xenserver Password.                               | REQUIRED       |
 
 
 Your "suites" section  of your .kitchen.yml file should be built the same as it would be for any other driver.
