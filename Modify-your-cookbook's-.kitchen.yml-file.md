@@ -73,8 +73,3 @@ platforms:
     driver:
       provider: Xenserver
 ```
-
-***
-
-
-Your "suites" section  of your .kitchen.yml file should be built the same as it would be for any other driver.
