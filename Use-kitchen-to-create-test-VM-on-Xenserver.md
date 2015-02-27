@@ -1,4 +1,4 @@
-** Before you get started **
+**Before you get started**
 
 Look at your .kitchen.yml file and find the "suites" section.  If you have more than one suite in your "suites" section, you should review each and determine which you would like to use.  You can specify by the "- name: " attribute.
 
