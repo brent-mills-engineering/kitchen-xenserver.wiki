@@ -15,7 +15,7 @@ driver:
 
 ### DRIVER_CONFIG
 
-The "driver_config" section is used to input environmental data used by the driver to create / manipulate VMs on your Xenserver instance.  For this example, I will be hardcoding data directly into the driver_config section of .kitchen.yml.  For a tutorial of how to avoid checking in sensitive data in .kitchen.yml, see [Keep .kitchen.yml Free of Sensitive Data](https://github.com/kaizoku0506/kitchen-xenserver/wiki/Keep-.kitchen.yml-Clean-(No-Sensitive-Data)https://github.com/kaizoku0506/kitchen-xenserver/wiki/Modify-your-cookbook%27s-.kitchen.yml-file/_edit#)
+The "driver_config" section is used to input environmental data used by the driver to create / manipulate VMs on your Xenserver instance.  For this example, I will be hardcoding data directly into the driver_config section of .kitchen.yml.  For a tutorial of how to avoid checking in sensitive data in .kitchen.yml, see the article on how to [Keep .kitchen.yml Free of Sensitive Data](https://github.com/kaizoku0506/kitchen-xenserver/wiki/Keep-.kitchen.yml-Clean-(No-Sensitive-Data)https://github.com/kaizoku0506/kitchen-xenserver/wiki/Modify-your-cookbook%27s-.kitchen.yml-file/_edit#)
 
 ```ruby
 driver_config:
