@@ -159,3 +159,9 @@ kitchen destroy
 ```
 
 When Jenkins runs, it will adjust the workspace so that Test Kitchen will use Xenserver.  It will then run `kitchen verify` and `kitchen destroy`.  Finally, it will revert the workspace to Vagrant.
+
+### 7: Configure Jenkins to use Repo-Specific Environment Variables
+
+If you have set your .kitchen.yml to pull driver_config values from ENV, you can use a Jenkins plugin called "EnvInject Plugin" to pass the correct variables into each Jenkins Job.
+
+Once you have installed EnvInject on your Jenkins server, you can edit the config for each Jenkins Job and point each to a .properties file.  The .properties file contains a key / value for each environment variable.  Alternatively, you can place the key / value pairs directly into the configuration section, but this will cause them to appear in logs.
