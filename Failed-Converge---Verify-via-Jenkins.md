@@ -16,10 +16,10 @@ Instance               Driver     Provisioner    Last Action
 default-os-platform    Xenserver  ChefSolo       Converged
 ```
 
-### 3:  Delete the .kitchen directory.
+### 3:  Delete the .yml files from inside your .kitchen directory.
 
 ```bash
-rm -r .kitchen/
+rm .kitchen/*.yml
 ```
 
-This will flush the kitchen logs and remove the state of any orphaned instances.  Make sure to also clear these VMs from your XenServer if they still exist.
+These files only exist when a Kitchen VM exists.  By removing them, you remove the state of any orphaned instances.  Make sure to also clear these VMs from your XenServer if they still exist.
