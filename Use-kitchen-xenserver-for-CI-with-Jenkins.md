@@ -168,7 +168,7 @@ When Jenkins runs, it will adjust the workspace so that Test Kitchen will use Xe
 
 If you have set your .kitchen.yml to pull driver_config values from ENV, you can use a Jenkins plugin called "EnvInject Plugin" to pass the correct variables into each Jenkins Job.
 
-Once you have installed EnvInject on your Jenkins server, you can edit the config for each Jenkins Job and click on "Configure".  Look for a checkbox called "Prepare an environment for the run".  Select this box, then find the "Properties File Path" field.  Point this to a .properties file for your Jenkins Job.  An example might point to: `/var/lib/jenkins/jobs/Cookbook-Job/.properties`.  The .properties file might look like:
+Once you have installed EnvInject on your Jenkins server, you can edit the config for each Jenkins Job and click on "Configure".  Go to the "Build Environment" section and choose to "inject environment variables into the build process".  Point the "Properties File Path" to a .properties file for your Jenkins Job.  An example might point to: `/var/lib/jenkins/jobs/Cookbook-Job/.properties`.  The .properties file might look like:
 
 ```java
 XEN_HOST = 'my_xen_host.mycompany.local'
