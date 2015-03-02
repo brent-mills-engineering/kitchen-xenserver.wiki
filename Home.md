@@ -14,6 +14,7 @@
 ### TROUBLESHOOTING ###
 
 1. [Retain SSH access after initial Chef run.](https://github.com/kaizoku0506/kitchen-xenserver/wiki/Retain-SSH-Access-After-Initial-Chef-Run)
+2. [Resolve Failed Converge / Verify on Jenkins](https://github.com/kaizoku0506/kitchen-xenserver/wiki/Failed-Converge---Verify-via-Jenkins)
 
 ***
 
