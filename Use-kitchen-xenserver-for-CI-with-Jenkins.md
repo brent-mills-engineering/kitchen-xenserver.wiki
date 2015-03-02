@@ -53,8 +53,6 @@ suites:
     authorization:
       sudo:
         groups:
-          - "ops_admins"
-          - "eng_users"
           - "qa_users"
           - "eng_users"
           - "ops_users"
@@ -86,8 +84,6 @@ suites:
     authorization:
       sudo:
         groups:
-          - "ops_admins"
-          - "eng_users"
           - "qa_users"
           - "eng_users"
           - "ops_users"
@@ -117,8 +113,6 @@ suites:
     authorization:
       sudo:
         groups:
-          - "ops_admins"
-          - "eng_users"
           - "qa_users"
           - "eng_users"
           - "ops_users"
