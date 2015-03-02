@@ -28,9 +28,9 @@ end
 
 ### 2: Replicate Your .kitchen.yml File:
 
-** NOTE **
+**NOTE**
 
-I have been asked why I don't just use .kitchen.local.yml.  Using .kitchen.local.yml, then adding the file to .gitignore will definitely work.  It is an accepted practice and doesn't require using a script to flip the files.  However, using a .kitchen.#{driver}.yml file for each driver you support has a few advantages in my mind.  First, it allows all developers to quickly see how their code will be deployed on various systems.  It allows ops to deploy / test their code on multiple platforms from a single location.  Finally, it ensures I have a checked in copy of each .kitchen.yml variant, just to be safe.
+*I have been asked why I don't just use .kitchen.local.yml.  Using .kitchen.local.yml, then adding the file to .gitignore will definitely work.  It is an accepted practice and doesn't require using a script to flip the files.  However, using a .kitchen.#{driver}.yml file for each driver you support has a few advantages in my mind.  First, it allows all developers to quickly see how their code will be deployed on various systems.  It allows ops to deploy / test their code on multiple platforms from a single location.  Finally, it ensures I have a checked in copy of each .kitchen.yml variant, just to be safe.*
 
 I went through a few iterations before arriving at this approach.  This allows users to run tests using Vagrant, but allows you to easily and reliably switch everything for Xenserver once checked into Git and handed to Jenkins.
 
