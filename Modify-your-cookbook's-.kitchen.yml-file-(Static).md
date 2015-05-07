@@ -19,6 +19,7 @@ The "driver_config" section is used to input environmental data used by the driv
 
 ```ruby
 driver_config:
+  overwrite_vms: 'true' # This is an optional setting that allows kitchen-xenserver to destroy and overwrite VMs with the same VM name.  This is useful when working with CI tools such as Jenkins as VMs can occasionally be left behind due to a failed build.  This should only be used with extreme caution.
   xenserver_url: 'my_xenserver.my_company.internal'
   xenserver_username: 'my_xenserver.username'
   xenserver_password: 'my_xenserver.password'
@@ -33,24 +34,30 @@ driver_config:
 
 The driver_configs shown above must be set in order for the kitchen-xenserver driver to function successfully.  A breakdown of all required and optional configs is:
 
-***VM CONFIGS***
+**KITCHEN-XENSERVER CONFIGS**
 
-| VARIABLE           | DESCRIPTION                                       | REQUIRED?      |
-| ------------------ | ------------------------------------------------- | -------------- |
-| server_name        | Desired VM name for VMs created by Test Kitchen.  | REQUIRED       |
-| server_template    | Template from which VMs will be cloned.           | REQUIRED       |
+| VARIABLE            | DESCRIPTION                                                                |
+| ------------------- | -------------------------------------------------------------------------- |
+| :overwrite_vms      | Allows kitchen-xenserver to overwrite existing VMs with the same hostname. |
+| :created_vm         | Used by kitchen-xenserver to determine if a VM has been created.           |
 
-***VM SSH CONFIGS***
+**VM CONFIGS**
 
-| VARIABLE           | DESCRIPTION                                              | REQUIRED?      |
-| ------------------ | -------------------------------------------------------- | -------------- |
-| username           | SSH username for created VMs.                            | REQUIRED       |
-| password           | SSH password for created VMs.                            | REQUIRED       |
-| ip_address         | Static IP address for created VMs.                       | REQUIRED       |
-| hostname           | DNS resolvable hostname (or IP address) for created VMs. | REQUIRED       |
-| port               | SSH port for created VMs.                                | OPTIONAL       |
-| ssh_timeout        | SSH timeout for created VMs.                             | OPTIONAL       |
-| ssh_retries        | SSH retries for created VMs.                             | OPTIONAL       |
+| VARIABLE            | DESCRIPTION                                       |
+| ------------------- | ------------------------------------------------- |
+| :server_name        | Desired VM name for VMs created by Test Kitchen.  |
+| :server_template    | Template from which VMs will be cloned.           |
+
+**VM SSH CONFIGS**
+
+| VARIABLE            | DESCRIPTION                                              |
+| ------------------- | -------------------------------------------------------- |
+| :username           | SSH username for created VMs.                            |
+| :password           | SSH password for created VMs.                            |
+| :hostname           | DNS resolvable hostname (or IP address) for created VMs. |
+| :port               | SSH port for created VMs.                                |
+| :ssh_timeout        | SSH timeout for created VMs.                             |
+| :ssh_retries        | SSH retries for created VMs.                             |
 
 ***XENSERVER CONFIGS***
 
