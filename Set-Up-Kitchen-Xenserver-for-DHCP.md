@@ -11,3 +11,6 @@ Unfortunately, there isn't an easy way to pull a VM's IP address from XenServer 
 
 ##Functionality:##
 Now, every time a new system spins up with a DHCP address, it gets an entry in the dhcp.leases file.  Once the next cron job runs, the difference will be picked up, propagated to leases.record, and then sent to your Jenkins system's dhcp_user.  The kitchen-xenserver driver will pull the MAC address from the new VM and search /var/lib/jenkins/dhcp_spyglass/leases.record for an associated IP address.  Upon finding a match, it will assign said IP to your machine for use in converge, verify, destroy, etc.
+
+##NOTES:##
+If you wish to change where kitchen-xenserver looks for DHCP leases, edit line 166 of kitchen-xenserver/lib/kitchen/driver/xenserver.rb.  
