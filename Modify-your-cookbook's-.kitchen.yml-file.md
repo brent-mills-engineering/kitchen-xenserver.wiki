@@ -25,8 +25,7 @@ driver_config:
   storage_repo: 'my_xenserver_storage_repo'
   server_template: 'my_vm.template'
   server_name: 'my_test_kitchen_vm.name'
-  ip_address: 'my_test_kitchen_vm.ip_address'
-  hostname: 'my_test_kitchen_vm.ip_address/hostname' #This value must be DNS resolvable, or be a valid IP address for your VM
+  hostname: 'my_test_kitchen_vm.ip_address/hostname' #This value must be DNS resolvable, or be a valid IP address for your VM.  This value is only needed if you will be using a static IP address.
   username: 'my_test_kitchen_vm.username'
   password: 'my_test_kitchen_vm.password'
 
