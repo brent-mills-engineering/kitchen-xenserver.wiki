@@ -16,7 +16,6 @@ export XEN_PASS='my_xenserver_password'
 
 export KITCHEN_TEMP='my_test_kitchen_vm.template'
 export KITCHEN_VM='my_test_kitchen_vm.name'
-export KITCHEN_IP='my_test_kitchen_vm.ip'
 export KITCHEN_HOSTNAME='my_test_kitchen_vm.ip_address/hostname'
 export KITCHEN_USER='my_test_kitchen_vm.username'
 export KITCHEN_PASS='my_test_kitchen_vm.password'
@@ -34,7 +33,6 @@ driver_config:
   storage_repo: <%= ENV['XEN_REPO'] %>
   server_template: <%= ENV['KITCHEN_TEMP'] %>
   server_name: <%= ENV['KITCHEN_VM'] %>
-  ip_address: <%= ENV['KITCHEN_IP'] %>
   hostname: <%= ENV['KITCHEN_HOSTNAME'] %> #This value must be DNS resolvable, or be a valid IP address for your VM
   username: <%= ENV['KITCHEN_USER'] %>
   password: <%= ENV['KITCHEN_PASS'] %>
