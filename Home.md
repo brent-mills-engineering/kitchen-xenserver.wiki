@@ -23,3 +23,8 @@
 ### CONTINUOUS INTEGRATION ###
 
 1. [Continuous Integration with Chef, Test Kitchen, and Jenkins.](https://github.com/kaizoku0506/kitchen-xenserver/wiki/Use-kitchen-xenserver-for-CI-with-Jenkins)
+
+### NOTES ###
+
+1. As of version 0.3.1, "overwrite_vms" can be set either in your .kitchen.yml file (as "overwrite_vms"), or in your environment variables (as "OVERWRITE_VMS").  
+  * When using Java Properties files in Jenkins to provide environment variables, do not place single quotes around "true" for "OVERWRITE_VMS".  Setting environment variables in direnv, etc. will properly parse out the single quotes.  Setting environment variables via a Java Properties file will result in the single quotes being read as part of the value.
